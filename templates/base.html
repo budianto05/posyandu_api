@@ -26,7 +26,9 @@
       <a href="{% url 'login' %}" class="nav-btn-login">Masuk</a>
       {% endif %}
       <nav class="nav-links">
-        <a href="/">Beranda</a>
+
+        <a href="{% url 'home' %}">Beranda</a>
+        <a href="{% url 'rekap-skdn-page' %}">Rekap SKDN</a>
         <a href="/admin/">Admin</a>
       </nav>
     </div>

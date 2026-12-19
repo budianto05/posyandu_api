@@ -14,6 +14,9 @@ from apps.sasaran.models import Balita
 from .services import hitung_rekap_skdn
 from django.contrib.auth.mixins import LoginRequiredMixin
  
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import TemplateView
+
 
 def _parse_bulan_tahun(request):
     sekarang = datetime.now()
@@ -134,4 +137,49 @@ class DashboardView(LoginRequiredMixin, TemplateView):
                 "skdn_n": total_n,
             }
         )
+        return context
+    
+    
+ 
+class RekapSKDNPageView(LoginRequiredMixin, TemplateView):
+    template_name = "laporan/rekap_skdn.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        sekarang = datetime.now()
+        periode = self.request.GET.get("periode", "").strip()
+
+        tahun, bulan = sekarang.year, sekarang.month
+        if periode:
+            try:
+                bagian = periode.split("-")
+                if len(bagian) == 2:
+                    tahun = int(bagian[0])
+                    bulan = int(bagian[1])
+            except ValueError:
+                pass
+        else:
+            periode = f"{tahun}-{bulan:02d}"
+
+        raw = hitung_rekap_skdn(bulan, tahun)
+        s = raw.get("S", 0)
+        k = raw.get("K", 0)
+        d = raw.get("D", 0)
+        n = raw.get("N", 0)
+
+        persen_d_s = round((d / s) * 100, 1) if s else 0
+        persen_n_d = round((n / d) * 100, 1) if d else 0
+
+        context.update({
+            "periode": periode,
+            "skdn": {
+                "s": s,
+                "k": k,
+                "d": d,
+                "n": n,
+                "persen_d_s": persen_d_s,
+                "persen_n_d": persen_n_d,
+            },
+            "export_csv_url": f"/api/v1/laporan/export/balita.csv?bulan={bulan}&tahun={tahun}",
+        })
         return context

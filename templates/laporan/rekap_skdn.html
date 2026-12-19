@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Rekap SKDN - Posyandu Mekar Sari{% endblock %}
+
+{% block content %}
+<style>
+  .skdn-wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 18px; }
+  .skdn-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
+  .skdn-head h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.01em; }
+  .skdn-head p { margin: 4px 0 0; opacity: 0.78; font-size: 0.92rem; }
+  .skdn-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .skdn-toolbar input[type="month"] { padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: inherit; }
+  .skdn-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: inherit; text-decoration: none; font-size: 0.9rem; cursor: pointer; }
+  .skdn-btn:hover { background: rgba(255,255,255,0.16); }
+  .skdn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .skdn-card { padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); }
+  .skdn-card span { display: block; font-size: 0.8rem; opacity: 0.72; text-transform: uppercase; letter-spacing: 0.06em; }
+  .skdn-card strong { display: block; margin-top: 6px; font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+  .skdn-table-wrap { border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); overflow-x: auto; }
+  .skdn-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  .skdn-table th, .skdn-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .skdn-table th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.75; }
+  .skdn-table tr:last-child td { border-bottom: none; }
+</style>
+
+<div class="skdn-wrap">
+  <div class="skdn-head">
+    <div>
+      <h1>Rekap SKDN</h1>
+      <p>Dusun Mekar Sari, Desa Teniga — ringkasan S, K, D, dan N.</p>
+    </div>
+    <form method="get" class="skdn-toolbar">
+      <input type="month" name="periode" value="{{ periode }}" aria-label="Periode">
+      <button type="submit" class="skdn-btn">Terapkan</button>
+      <a href="{{ export_csv_url }}" class="skdn-btn">CSV Balita</a>
+    </form>
+  </div>
+
+  <div class="skdn-grid">
+    <div class="skdn-card"><span>Sasaran (S)</span><strong>{{ skdn.s }}</strong></div>
+    <div class="skdn-card"><span>KMS (K)</span><strong>{{ skdn.k }}</strong></div>
+    <div class="skdn-card"><span>Ditimbang (D)</span><strong>{{ skdn.d }}</strong></div>
+    <div class="skdn-card"><span>Naik BB (N)</span><strong>{{ skdn.n }}</strong></div>
+  </div>
+
+  <div class="skdn-table-wrap">
+    <table class="skdn-table">
+      <thead>
+        <tr>
+          <th>Indikator</th>
+          <th>Capaian</th>
+          <th>Persentase</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>D / S (Partisipasi Penimbangan)</td>
+          <td>{{ skdn.d }} / {{ skdn.s }}</td>
+          <td>{{ skdn.persen_d_s }}%</td>
+        </tr>
+        <tr>
+          <td>N / D (Keberhasilan Penimbangan)</td>
+          <td>{{ skdn.n }} / {{ skdn.d }}</td>
+          <td>{{ skdn.persen_n_d }}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

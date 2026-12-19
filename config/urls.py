@@ -7,6 +7,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from apps.laporan.views import DashboardView
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
+from apps.laporan.views import DashboardView, RekapSKDNPageView
 
 urlpatterns = [
    
@@ -34,7 +35,8 @@ urlpatterns = [
     ),
     path("logout/", LogoutView.as_view(), name="logout"),
     
-    
+     
+    path("rekap-skdn/", RekapSKDNPageView.as_view(), name="rekap-skdn-page"),
     
     
     # Dokumentasi API Otomatis (OpenAPI / Swagger UI)
