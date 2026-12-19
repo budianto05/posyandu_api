@@ -166,6 +166,13 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'      # Lokasi kumpul file statis saat col
 STATICFILES_DIRS = [BASE_DIR / "static"]                    # Nanti diisi folder static lokal (CSS/JS tanpa CDN)
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 # Folder untuk menyimpan file upload (misal: logo Posyandu untuk kop surat)
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"
+
+
+
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 

@@ -1,12 +1,14 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Posyandu Mekar Sari{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/posyandu.css' %}">
 </head>
+
 <body>
   <header class="navbar no-print">
     <div class="navbar-inner">
@@ -14,6 +16,15 @@
         Posyandu Mekar Sari
         <span>Dusun Mekar Sari, Desa Teniga, Kec. Tanjung</span>
       </a>
+      {% if user.is_authenticated %}
+      <span class="nav-user">{{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" class="nav-logout-form">
+        {% csrf_token %}
+        <button type="submit" class="nav-btn-logout">Keluar</button>
+      </form>
+      {% else %}
+      <a href="{% url 'login' %}" class="nav-btn-login">Masuk</a>
+      {% endif %}
       <nav class="nav-links">
         <a href="/">Beranda</a>
         <a href="/admin/">Admin</a>
@@ -29,4 +40,5 @@
     Pemerintah Kabupaten Lombok Utara · Kecamatan Tanjung · Desa Teniga · Dusun Mekar Sari
   </footer>
 </body>
+
 </html>

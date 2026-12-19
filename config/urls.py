@@ -3,8 +3,10 @@ from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from apps.laporan.views import DashboardView
 
+from apps.laporan.views import DashboardView
+from django.contrib.auth.views import LoginView, LogoutView
+from django.urls import path
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="posyandu/dashboard.html"), name="home"),
@@ -22,6 +24,19 @@ urlpatterns = [
     path("api/v1/laporan/", include("apps.laporan.urls")),
     
     path("", DashboardView.as_view(), name="home"),
+    path(
+        "login/",
+        LoginView.as_view(
+            template_name="auth/login.html",
+            redirect_authenticated_user=True,
+        ),
+        name="login",
+    ),
+    path("logout/", LogoutView.as_view(), name="logout"),
+    
+    
+    
+    
     # Dokumentasi API Otomatis (OpenAPI / Swagger UI)
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
