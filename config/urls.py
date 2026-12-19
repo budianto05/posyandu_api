@@ -9,7 +9,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
 urlpatterns = [
-    path("", TemplateView.as_view(template_name="posyandu/dashboard.html"), name="home"),
+   
     # Panel Admin bawaan Django
     path("admin/", admin.site.urls),
 

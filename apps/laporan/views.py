@@ -11,9 +11,9 @@ from rest_framework.views import APIView
 
 from apps.pemeriksaan.models import PemeriksaanBalita
 from apps.sasaran.models import Balita
-
 from .services import hitung_rekap_skdn
-
+from django.contrib.auth.mixins import LoginRequiredMixin
+ 
 
 def _parse_bulan_tahun(request):
     sekarang = datetime.now()
@@ -109,9 +109,12 @@ class ExportPemeriksaanBalitaCSVView(APIView):
         return response
 
 
-class DashboardView(TemplateView):
-    template_name = "posyandu/dashboard.html"
+ 
 
+class DashboardView(LoginRequiredMixin, TemplateView):
+    template_name = "posyandu/dashboard.html"
+    login_url = "/login/"
+    redirect_field_name = "next"
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
