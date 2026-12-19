@@ -1,9 +1,13 @@
+from django.views.generic import TemplateView
 from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from apps.laporan.views import DashboardView
+
 
 urlpatterns = [
+    path("", TemplateView.as_view(template_name="posyandu/dashboard.html"), name="home"),
     # Panel Admin bawaan Django
     path("admin/", admin.site.urls),
 
@@ -17,6 +21,7 @@ urlpatterns = [
     path("api/v1/pemeriksaan/", include("apps.pemeriksaan.urls")),
     path("api/v1/laporan/", include("apps.laporan.urls")),
     
+    path("", DashboardView.as_view(), name="home"),
     # Dokumentasi API Otomatis (OpenAPI / Swagger UI)
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),

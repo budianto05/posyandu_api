@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Posyandu Mekar Sari{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/posyandu.css' %}">
+</head>
+<body>
+  <header class="navbar no-print">
+    <div class="navbar-inner">
+      <a href="/" class="brand">
+        Posyandu Mekar Sari
+        <span>Dusun Mekar Sari, Desa Teniga, Kec. Tanjung</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Beranda</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer no-print">
+    Pemerintah Kabupaten Lombok Utara · Kecamatan Tanjung · Desa Teniga · Dusun Mekar Sari
+  </footer>
+</body>
+</html>

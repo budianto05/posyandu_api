@@ -1,12 +1,17 @@
 import csv
 from datetime import datetime
+
 from django.http import HttpResponse
+from django.views.generic import TemplateView
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from apps.pemeriksaan.models import PemeriksaanBalita
+from apps.sasaran.models import Balita
+
 from .services import hitung_rekap_skdn
 
 
@@ -102,3 +107,28 @@ class ExportPemeriksaanBalitaCSVView(APIView):
             ])
 
         return response
+
+
+class DashboardView(TemplateView):
+    template_name = "posyandu/dashboard.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        balita_qs = Balita.objects.all()
+        pemeriksaan_qs = PemeriksaanBalita.objects.all()
+
+        total_s = balita_qs.count()
+        total_k = balita_qs.filter(memiliki_kms=True).count()
+        total_d = pemeriksaan_qs.values("balita_id").distinct().count()
+        total_n = pemeriksaan_qs.filter(status_ntob="N").count()
+
+        context.update(
+            {
+                "skdn_s": total_s,
+                "skdn_k": total_k,
+                "skdn_d": total_d,
+                "skdn_n": total_n,
+            }
+        )
+        return context
