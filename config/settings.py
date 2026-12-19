@@ -163,8 +163,8 @@ USE_TZ = True                   # Menyimpan waktu secara konsisten dengan timezo
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'      # Lokasi kumpul file statis saat collectstatic
-STATICFILES_DIRS = []                       # Nanti diisi folder static lokal (CSS/JS tanpa CDN)
-
+STATICFILES_DIRS = [BASE_DIR / "static"]                    # Nanti diisi folder static lokal (CSS/JS tanpa CDN)
+TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 # Folder untuk menyimpan file upload (misal: logo Posyandu untuk kop surat)
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
