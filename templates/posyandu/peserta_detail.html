@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="card">
+    <h2 class="card-title">{{ peserta.nama_lengkap }}</h2>
+    <p><strong>Kategori:</strong> {{ label_jenis }}</p>
+    <p><strong>NIK:</strong> {{ peserta.nik|default:"-" }}</p>
+    <p><strong>Tanggal Lahir:</strong> {{ peserta.tanggal_lahir|date:"d M Y"|default:"-" }}</p>
+    {% if peserta.keluarga %}
+      <p><strong>Keluarga:</strong> {{ peserta.keluarga }}</p>
+    {% endif %}
+
+    {% if jenis == "balita" %}
+      <div style="margin-bottom:14px;">
+        <a href="{% url 'pemeriksaan-tambah-page' peserta.pk %}" class="btn btn-accent">+ Catat Pemeriksaan</a>
+      </div>
+      <h3 class="card-title" style="margin-top:20px;">Riwayat Pemeriksaan</h3>
+      {% if riwayat_pemeriksaan %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jadwal</th>
+                <th>Usia (Bln)</th>
+                <th>BB (kg)</th>
+                <th>TB (cm)</th>
+                <th>Status</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in riwayat_pemeriksaan %}
+                <tr>
+                  <td>{{ item.jadwal|default:"-" }}</td>
+                  <td>{{ item.usia_bulan|default:"-" }}</td>
+                  <td>{{ item.berat_badan_kg|default:"-" }}</td>
+                  <td>{{ item.tinggi_badan_cm|default:"-" }}</td>
+                  <td>
+                    {% if item.status_ntob == "N" %}
+                      <span class="badge badge-n">N</span>
+                    {% elif item.status_ntob == "T" %}
+                      <span class="badge badge-t">T</span>
+                    {% elif item.status_ntob == "O" %}
+                      <span class="badge badge-o">O</span>
+                    {% elif item.status_ntob == "B" %}
+                      <span class="badge badge-b">B</span>
+                    {% else %}
+                      {{ item.status_ntob|default:"-" }}
+                    {% endif %}
+                  </td>
+                  <td>{{ item.catatan_kader|default:"-" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>Belum ada riwayat pemeriksaan tercatat.</p>
+      {% endif %}
+    {% endif %}
+
+    <div style="margin-top:16px;">
+      <a href="{% url 'peserta-list-page' %}" class="btn btn-primary">Kembali ke Daftar</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

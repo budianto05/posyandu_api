@@ -6,30 +6,35 @@
   <div class="stat-grid">
     <div class="stat-card">
       <div class="stat-label">S · Seluruh Balita</div>
-      <div class="stat-value">2</div>
+      <div class="stat-value">{{ skdn_s|default:0 }}</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">K · Punya KMS</div>
-      <div class="stat-value">2</div>
+      <div class="stat-value">{{ skdn_k|default:0 }}</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">D · Datang & Ditimbang</div>
-      <div class="stat-value">2</div>
+      <div class="stat-label">D · Datang &amp; Ditimbang</div>
+      <div class="stat-value">{{ skdn_d|default:0 }}</div>
     </div>
     <div class="stat-card accent">
       <div class="stat-label">N · Naik Berat Badan</div>
-      <div class="stat-value">2</div>
+      <div class="stat-value">{{ skdn_n|default:0 }}</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-title">Status Tampilan</div>
-    <p>Halaman tes <strong>Posyandu Mekar Sari</strong> memakai warna alami solid tanpa gradasi dan tanpa animasi.</p>
+    <div class="card-title">Ringkasan Posyandu Mekar Sari</div>
+    <p>Antarmuka memakai warna alami solid tanpa gradasi dan tanpa animasi untuk keterbacaan cetak maupun layar.</p>
     <p style="margin-top: 12px;">
       <span class="badge badge-n">N · Naik</span>
       <span class="badge badge-t">T · Tetap</span>
       <span class="badge badge-o">O · Tidak Hadir</span>
       <span class="badge badge-b">B · Baru</span>
     </p>
+    <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+      <a href="{% url 'peserta-list-page' %}" class="btn btn-primary">Daftar Peserta</a>
+      <a href="{% url 'peserta-tambah-page' %}" class="btn btn-accent">+ Tambah Peserta</a>
+      <a href="{% url 'rekap-skdn-page' %}" class="btn">Rekap SKDN</a>
+    </div>
   </div>
 {% endblock %}

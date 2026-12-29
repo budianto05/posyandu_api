@@ -2,37 +2,53 @@
 <!DOCTYPE html>
 <html lang="id">
 
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Posyandu Mekar Sari{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/posyandu.css' %}">
 </head>
-
+<style>
+  @media (min-width: 900px) {
+    .navbar-inner { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; }
+    .nav-right { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 12px !important; margin-left: auto !important; }
+    .nav-links, .nav-auth { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; }
+  }
+</style>
 <body>
-  <header class="navbar no-print">
-    <div class="navbar-inner">
-      <a href="/" class="brand">
-        Posyandu Mekar Sari
-        <span>Dusun Mekar Sari, Desa Teniga, Kec. Tanjung</span>
-      </a>
-      {% if user.is_authenticated %}
-      <span class="nav-user">{{ user.username }}</span>
-      <form method="post" action="{% url 'logout' %}" class="nav-logout-form">
-        {% csrf_token %}
-        <button type="submit" class="nav-btn-logout">Keluar</button>
-      </form>
-      {% else %}
-      <a href="{% url 'login' %}" class="nav-btn-login">Masuk</a>
-      {% endif %}
-      <nav class="nav-links">
+<header class="navbar no-print">
+  <div class="navbar-inner">
+    <a href="/" class="brand">
+      Posyandu Mekar Sari
+      <span>Dusun Mekar Sari, Desa Teniga, Kec. Tanjung</span>
+    </a>
 
+    <div class="nav-right">
+      <nav class="nav-links">
         <a href="{% url 'home' %}">Beranda</a>
         <a href="{% url 'rekap-skdn-page' %}">Rekap SKDN</a>
+        <a href="{% url 'peserta-list-page' %}">Peserta</a>
         <a href="/admin/">Admin</a>
+
       </nav>
+
+      {% if user.is_authenticated %}
+      <div class="nav-auth">
+        <span class="nav-user">{{ user.get_full_name|default:user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="nav-logout-form">
+          {% csrf_token %}
+          <button type="submit" class="nav-btn-logout">Keluar</button>
+        </form>
+      </div>
+      {% else %}
+      <div class="nav-auth">
+        <a href="{% url 'login' %}" class="nav-btn-login">Masuk</a>
+      </div>
+      {% endif %}
     </div>
-  </header>
+  </div>
+</header>
 
   <main class="container">
     {% block content %}{% endblock %}
